@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Database and secrets
+*.db
+*.sqlite
+*.sqlite3
+.env
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
