@@ -1,4 +1,5 @@
-import {useEffect,useState} from 'react'; import topo from './topology.json'; import samples from './samples.json'
+import {useEffect,useState} from 'react'; import topo from "../../contracts/topology.json";
+import samples from "../../contracts/samples.json";
 const ENGINE='http://localhost:8000',PLANNER='http://localhost:8001'
 const POS={N1:[200,60],N2:[400,60],N3:[500,200],N4:[400,340],N5:[300,200],N6:[200,340],N7:[100,200],N8:[60,370]}
 const COLOR={healthy:'#8A93A3',unusual:'#EAB308',disputed:'#D97706',compromised:'#DC2626',contained:'#ECEFF4',ok:'#3a4252',cut:'#242A34'}

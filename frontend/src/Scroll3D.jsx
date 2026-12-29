@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import topo from './topology.json'
+import topo from "../../contracts/topology.json";
 
 const R=a=>[220*Math.cos(a*Math.PI/3),220*Math.sin(a*Math.PI/3)]
 const POS={N1:R(0),N2:R(1),N3:R(2),N4:R(3),N5:[0,0],N6:R(4),N7:R(5),N8:[-210,-340]}
