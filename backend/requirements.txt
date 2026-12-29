@@ -1,2 +1,8 @@
 pytest
 jsonschema
+scikit-learn
+numpy
+fastapi
+uvicorn
+websockets
+httpx
