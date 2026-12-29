@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@theme{--color-bg:#0D0F12;--color-panel:#14181E;--color-ink:#ECEFF4;--color-dim:#8A93A3;--color-line:#242A34;--color-signal:#D97706;--color-bad:#DC2626;--font-display:'Newsreader',Georgia,serif;--font-mono:'IBM Plex Mono',monospace}
+body{background:var(--color-bg);color:var(--color-ink);line-height:1.7;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.025em;line-height:1.08}
+.btn{border:1px solid var(--color-line);padding:.4rem .8rem;font:13px var(--font-mono);cursor:pointer}
+.btn[aria-pressed=true],.btn:hover,.btn:focus-visible{border-color:var(--color-signal);color:var(--color-signal)}
+.bar{position:fixed;top:0;left:0;right:0;height:1px;background:var(--color-signal);transform-origin:left;transform:scaleX(var(--p,0));z-index:9}
+.grid-bg{position:fixed;inset:-24px 0;z-index:-1;background:linear-gradient(90deg,#242a3455 1px,transparent 1px) 0 0/96px 100%;transform:translateY(calc(var(--p,0)*-24px))}
+.reveal{clip-path:inset(0 100% 0 0);transition:clip-path .6s}.reveal.on{clip-path:inset(0)}
+@media(prefers-reduced-motion:reduce){.reveal{clip-path:none;transition:none}.grid-bg{transform:none}.bar{display:none}}

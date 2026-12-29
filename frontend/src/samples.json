@@ -1,0 +1,601 @@
+[
+ {
+  "tick": 1,
+  "nodes": [
+   {
+    "id": "N1",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N2",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N3",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N4",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N5",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N6",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N7",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N8",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   }
+  ],
+  "links": [
+   {
+    "a": "N1",
+    "b": "N2",
+    "state": "ok"
+   },
+   {
+    "a": "N2",
+    "b": "N3",
+    "state": "ok"
+   },
+   {
+    "a": "N3",
+    "b": "N4",
+    "state": "ok"
+   },
+   {
+    "a": "N4",
+    "b": "N6",
+    "state": "ok"
+   },
+   {
+    "a": "N6",
+    "b": "N7",
+    "state": "ok"
+   },
+   {
+    "a": "N7",
+    "b": "N1",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N1",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N2",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N3",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N4",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N6",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N7",
+    "state": "ok"
+   },
+   {
+    "a": "N6",
+    "b": "N8",
+    "state": "ok"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "tick": 20,
+  "nodes": [
+   {
+    "id": "N1",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N2",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N3",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N4",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N5",
+    "status": "disputed",
+    "risk": 25,
+    "witnesses": [
+     "N2"
+    ],
+    "anomaly": 0
+   },
+   {
+    "id": "N6",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N7",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N8",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   }
+  ],
+  "links": [
+   {
+    "a": "N1",
+    "b": "N2",
+    "state": "ok"
+   },
+   {
+    "a": "N2",
+    "b": "N3",
+    "state": "ok"
+   },
+   {
+    "a": "N3",
+    "b": "N4",
+    "state": "ok"
+   },
+   {
+    "a": "N4",
+    "b": "N6",
+    "state": "ok"
+   },
+   {
+    "a": "N6",
+    "b": "N7",
+    "state": "ok"
+   },
+   {
+    "a": "N7",
+    "b": "N1",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N1",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N2",
+    "state": "disputed"
+   },
+   {
+    "a": "N5",
+    "b": "N3",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N4",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N6",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N7",
+    "state": "ok"
+   },
+   {
+    "a": "N6",
+    "b": "N8",
+    "state": "ok"
+   }
+  ],
+  "evidence": [
+   {
+    "id": "E42",
+    "node": "N5",
+    "peer": "N2",
+    "type": "GHOST",
+    "msg_id": "m-0042",
+    "tick": 39,
+    "claim": "N5: got order from N2",
+    "counter": "N2: never sent it"
+   }
+  ]
+ },
+ {
+  "tick": 42,
+  "nodes": [
+   {
+    "id": "N1",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N2",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N3",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N4",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N5",
+    "status": "compromised",
+    "risk": 91,
+    "witnesses": [
+     "N2",
+     "N3",
+     "N6"
+    ],
+    "anomaly": 0.64
+   },
+   {
+    "id": "N6",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N7",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N8",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   }
+  ],
+  "links": [
+   {
+    "a": "N1",
+    "b": "N2",
+    "state": "ok"
+   },
+   {
+    "a": "N2",
+    "b": "N3",
+    "state": "ok"
+   },
+   {
+    "a": "N3",
+    "b": "N4",
+    "state": "ok"
+   },
+   {
+    "a": "N4",
+    "b": "N6",
+    "state": "ok"
+   },
+   {
+    "a": "N6",
+    "b": "N7",
+    "state": "ok"
+   },
+   {
+    "a": "N7",
+    "b": "N1",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N1",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N2",
+    "state": "disputed"
+   },
+   {
+    "a": "N5",
+    "b": "N3",
+    "state": "disputed"
+   },
+   {
+    "a": "N5",
+    "b": "N4",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N6",
+    "state": "disputed"
+   },
+   {
+    "a": "N5",
+    "b": "N7",
+    "state": "ok"
+   },
+   {
+    "a": "N6",
+    "b": "N8",
+    "state": "ok"
+   }
+  ],
+  "evidence": [
+   {
+    "id": "E42",
+    "node": "N5",
+    "peer": "N2",
+    "type": "GHOST",
+    "msg_id": "m-0042",
+    "tick": 39,
+    "claim": "N5: got order from N2",
+    "counter": "N2: never sent it"
+   },
+   {
+    "id": "E51",
+    "node": "N5",
+    "peer": "N6",
+    "type": "HIDDEN",
+    "msg_id": "m-0051",
+    "tick": 39,
+    "claim": "N5: sent nothing to N6",
+    "counter": "N6: received a command"
+   },
+   {
+    "id": "E57",
+    "node": "N5",
+    "peer": "N3",
+    "type": "HIDDEN",
+    "msg_id": "m-0057",
+    "tick": 39,
+    "claim": "N5: sent nothing to N3",
+    "counter": "N3: received a command"
+   }
+  ]
+ },
+ {
+  "tick": 55,
+  "nodes": [
+   {
+    "id": "N1",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N2",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N3",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N4",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N5",
+    "status": "contained",
+    "risk": 91,
+    "witnesses": [
+     "N2",
+     "N3",
+     "N6"
+    ],
+    "anomaly": 0.64
+   },
+   {
+    "id": "N6",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N7",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   },
+   {
+    "id": "N8",
+    "status": "healthy",
+    "risk": 0,
+    "witnesses": [],
+    "anomaly": 0
+   }
+  ],
+  "links": [
+   {
+    "a": "N1",
+    "b": "N2",
+    "state": "ok"
+   },
+   {
+    "a": "N2",
+    "b": "N3",
+    "state": "ok"
+   },
+   {
+    "a": "N3",
+    "b": "N4",
+    "state": "ok"
+   },
+   {
+    "a": "N4",
+    "b": "N6",
+    "state": "ok"
+   },
+   {
+    "a": "N6",
+    "b": "N7",
+    "state": "ok"
+   },
+   {
+    "a": "N7",
+    "b": "N1",
+    "state": "ok"
+   },
+   {
+    "a": "N5",
+    "b": "N1",
+    "state": "cut"
+   },
+   {
+    "a": "N5",
+    "b": "N2",
+    "state": "cut"
+   },
+   {
+    "a": "N5",
+    "b": "N3",
+    "state": "cut"
+   },
+   {
+    "a": "N5",
+    "b": "N4",
+    "state": "cut"
+   },
+   {
+    "a": "N5",
+    "b": "N6",
+    "state": "cut"
+   },
+   {
+    "a": "N5",
+    "b": "N7",
+    "state": "cut"
+   },
+   {
+    "a": "N6",
+    "b": "N8",
+    "state": "ok"
+   }
+  ],
+  "evidence": [
+   {
+    "id": "E42",
+    "node": "N5",
+    "peer": "N2",
+    "type": "GHOST",
+    "msg_id": "m-0042",
+    "tick": 39,
+    "claim": "N5: got order from N2",
+    "counter": "N2: never sent it"
+   },
+   {
+    "id": "E51",
+    "node": "N5",
+    "peer": "N6",
+    "type": "HIDDEN",
+    "msg_id": "m-0051",
+    "tick": 39,
+    "claim": "N5: sent nothing to N6",
+    "counter": "N6: received a command"
+   },
+   {
+    "id": "E57",
+    "node": "N5",
+    "peer": "N3",
+    "type": "HIDDEN",
+    "msg_id": "m-0057",
+    "tick": 39,
+    "claim": "N5: sent nothing to N3",
+    "counter": "N3: received a command"
+   }
+  ]
+ }
+]
