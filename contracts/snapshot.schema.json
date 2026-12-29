@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sentinel snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tick", "nodes", "links", "evidence"],
+  "properties": {
+    "tick": {"type": "integer", "minimum": 0},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "links": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+  },
+  "$defs": {
+    "nodeId": {"type": "string", "pattern": "^N[1-8]$"},
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "risk", "witnesses", "anomaly"],
+      "properties": {
+        "id": {"$ref": "#/$defs/nodeId"},
+        "status": {"enum": ["healthy", "unusual", "disputed", "compromised", "contained"]},
+        "risk": {"type": "number", "minimum": 0, "maximum": 100},
+        "witnesses": {"type": "array", "items": {"$ref": "#/$defs/nodeId"}, "uniqueItems": true},
+        "anomaly": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a", "b", "state"],
+      "properties": {
+        "a": {"$ref": "#/$defs/nodeId"},
+        "b": {"$ref": "#/$defs/nodeId"},
+        "state": {"enum": ["ok", "disputed", "cut"]}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "node", "peer", "type", "msg_id", "tick", "claim", "counter"],
+      "properties": {
+        "id": {"type": "string"},
+        "node": {"$ref": "#/$defs/nodeId"},
+        "peer": {"$ref": "#/$defs/nodeId"},
+        "type": {"enum": ["GHOST", "HIDDEN", "ALTERED"]},
+        "msg_id": {"type": "string"},
+        "tick": {"type": "integer", "minimum": 0},
+        "claim": {"type": "string"},
+        "counter": {"type": "string"}
+      }
+    }
+  }
+}
