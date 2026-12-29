@@ -7,7 +7,7 @@ const SCEN=['clean','stealth','loud','framing','collusion','risky']
 const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()})
 export default function Console(){
  const [live,setLive]=useState(false),[i,setI]=useState(0),[snap,setSnap]=useState(samples[0]),[plan,setPlan]=useState({recommendations:[],services:[]})
- const [sc,setSc]=useState('stealth'),[target,setTarget]=useState('N5'),[confirm,setConfirm]=useState(null),[msg,setMsg]=useState(''),[log,setLog]=useState([])
+ const [sc,setSc]=useState('stealth'),[target,setTarget]=useState('N5'),[confirm,setConfirm]=useState(null),[msg,setMsg]=useState(''),[log,setLog]=useState([]),[ran,setRan]=useState(false)
  useEffect(()=>{if(!live){setSnap(samples[i]);return}
   const ws=new WebSocket('ws://localhost:8000/ws');ws.onmessage=e=>setSnap(JSON.parse(e.data));ws.onopen=()=>setMsg('Connected');ws.onclose=ws.onerror=()=>setMsg('Engine not connected on :8000');return()=>ws.close()},[live,i])
  const suspects=snap.nodes.filter(n=>n.status==='compromised').sort((a,b)=>b.risk-a.risk)
@@ -25,8 +25,8 @@ export default function Console(){
    {!live&&['clean','disputed','compromised','contained'].map((x,k)=><button key={x} className="btn" aria-pressed={i===k} onClick={()=>setI(k)}>{x}</button>)}
    {live&&<><select className="btn" value={sc} onChange={e=>setSc(e.target.value)}>{SCEN.map(x=><option key={x}>{x}</option>)}</select>
     <select className="btn" value={target} onChange={e=>setTarget(e.target.value)}>{topo.nodes.map(x=><option key={x}>{x}</option>)}</select>
-    <button className="btn" onClick={()=>call('/run',{scenario:sc,target,seed:Date.now()%10000})}>Run</button><button className="btn" onClick={()=>call('/reset')}>Reset</button></>}
-   <span role="status" className="text-signal">{msg}</span>{live&&!msg.startsWith('Engine')&&<span className={suspects.length?'text-bad':'text-dim'}>{suspects.length?'ACTION NEEDED: approve a response for '+suspects.map(n=>n.id).join(', '):snap.nodes.some(n=>n.status==='contained')?'CONTAINED: nothing more to approve':snap.tick<40?'RUNNING '+snap.tick+'s, please wait':'DONE: no action needed'}</span>}</header>
+    <button className="btn" onClick={()=>{setRan(true);call('/run',{scenario:sc,target,seed:Date.now()%10000})}}>Run</button><button className="btn" onClick={()=>{setRan(false);call('/reset')}}>Reset</button></>}
+   <span role="status" className="text-signal">{msg}</span>{live&&!msg.startsWith('Engine')&&<span className={suspects.length?'text-bad':'text-dim'}>{!ran?'IDLE: pick a scenario and click Run':suspects.length?'ACTION NEEDED: approve a response for '+suspects.map(n=>n.id).join(', '):snap.nodes.some(n=>n.status==='contained')?'CONTAINED: nothing more to approve':snap.tick<40?'RUNNING '+snap.tick+'s, please wait':'DONE: no action needed'}</span>}</header>
   <div className="grid md:grid-cols-[3fr_2fr] gap-3">
    <svg viewBox="0 0 560 410" className={box+' w-full'} role="img" aria-label={key}>
     {snap.links.map(l=><line key={l.a+l.b} x1={POS[l.a][0]} y1={POS[l.a][1]} x2={POS[l.b][0]} y2={POS[l.b][1]} stroke={COLOR[l.state]} strokeWidth={l.state==='disputed'?3:1} strokeDasharray={l.state==='cut'?'3 6':undefined}/>)}
