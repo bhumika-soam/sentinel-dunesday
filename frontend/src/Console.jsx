@@ -26,7 +26,7 @@ export default function Console(){
    {live&&<><select className="btn" value={sc} onChange={e=>setSc(e.target.value)}>{SCEN.map(x=><option key={x}>{x}</option>)}</select>
     <select className="btn" value={target} onChange={e=>setTarget(e.target.value)}>{topo.nodes.map(x=><option key={x}>{x}</option>)}</select>
     <button className="btn" onClick={()=>call('/run',{scenario:sc,target,seed:Date.now()%10000})}>Run</button><button className="btn" onClick={()=>call('/reset')}>Reset</button></>}
-   <span role="status" className="text-signal">{msg}</span></header>
+   <span role="status" className="text-signal">{msg}</span>{live&&!msg.startsWith('Engine')&&<span className={suspects.length?'text-bad':'text-dim'}>{suspects.length?'ACTION NEEDED: approve a response for '+suspects.map(n=>n.id).join(', '):snap.nodes.some(n=>n.status==='contained')?'CONTAINED: nothing more to approve':snap.tick<40?'RUNNING '+snap.tick+'s, please wait':'DONE: no action needed'}</span>}</header>
   <div className="grid md:grid-cols-[3fr_2fr] gap-3">
    <svg viewBox="0 0 560 410" className={box+' w-full'} role="img" aria-label={key}>
     {snap.links.map(l=><line key={l.a+l.b} x1={POS[l.a][0]} y1={POS[l.a][1]} x2={POS[l.b][0]} y2={POS[l.b][1]} stroke={COLOR[l.state]} strokeWidth={l.state==='disputed'?3:1} strokeDasharray={l.state==='cut'?'3 6':undefined}/>)}

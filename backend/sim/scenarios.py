@@ -28,6 +28,8 @@ class Simulation:
         self.loss = loss
         self.start_tick = start_tick
         self.tick = 0
+        self.blocked: set[str] = set()      # nodes whose commands are ignored
+        self.cut: set[frozenset] = set()    # links that were removed
         self.traffic = Traffic(seed)
         # Separate generators, so changing the loss or attack does not change normal traffic.
         self.loss_rng = random.Random(f"loss-{seed}")
@@ -50,13 +52,21 @@ class Simulation:
                 # Neither liar lies about the other, so their records agree.
                 records += self._stealth(self.target, partner=self.other)
                 records += self._stealth(self.other, partner=self.target)
+        records = [r for r in records if self._delivered(r)]
         return drop_some(records, self.loss, self.loss_rng)
+
+    def _delivered(self, r: Record) -> bool:
+        if frozenset((r.owner, r.peer)) in self.cut:
+            return False
+        sender = r.owner if r.direction == "sent" else r.peer
+        return not (r.type == "command" and sender in self.blocked)
 
     def _message(self, src: str, dst: str, type_: str):
         return self.traffic.message(self.tick, src, dst, type_, self.attack_rng)
 
     def _stealth(self, liar: str, partner: str | None = None) -> list[Record]:
-        peers = [p for p in neighbours(liar) if p != partner]
+        peers = [p for p in neighbours(liar)
+                 if p != partner and frozenset((liar, p)) not in self.cut]
         chosen = self.attack_rng.sample(peers, min(3, len(peers)))
         records = []
         for peer in chosen:

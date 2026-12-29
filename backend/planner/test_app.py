@@ -1,6 +1,6 @@
 import json, pathlib
 from app import Req, recommend
-T = json.loads((pathlib.Path(__file__).parents[2] / "frontend/src/topology.json").read_text())
+T = json.loads((pathlib.Path(__file__).parents[2] / "contracts/topology.json").read_text())
 
 def best(n):
     return recommend(Req(topology=T, suspects=[n]))["recommendations"][0]
