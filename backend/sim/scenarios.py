@@ -8,17 +8,22 @@ from .records import Record, drop_some, received_record, sent_record
 from .topology import NODES, neighbours
 from .traffic import Traffic
 
-SCENARIOS = ("clean", "stealth", "loud")
+SCENARIOS = ("clean", "stealth", "loud", "framing", "collusion")
 
 
 class Simulation:
     def __init__(self, scenario: str = "clean", target: str | None = None,
-                 seed: int = 0, loss: float = 0.01, start_tick: int = 10):
+                 seed: int = 0, loss: float = 0.01, start_tick: int = 10,
+                 other: str | None = None):
         if scenario not in SCENARIOS:
             raise ValueError(f"unknown scenario: {scenario}")
         if scenario != "clean" and target not in NODES:
             raise ValueError("attack scenarios need a target node")
+        if scenario in ("framing", "collusion") and (
+                other not in NODES or other not in neighbours(target)):
+            raise ValueError(f"{scenario} needs `other`, a neighbour of the target")
         self.scenario = scenario
+        self.other = other  # framing: the victim. collusion: the second liar.
         self.target = target
         self.loss = loss
         self.start_tick = start_tick
@@ -36,24 +41,34 @@ class Simulation:
             records += [sent_record(m), received_record(m)]
         if self.tick >= self.start_tick:
             if self.scenario == "stealth":
-                records += self._stealth()
+                records += self._stealth(self.target)
             elif self.scenario == "loud":
                 records += self._loud()
+            elif self.scenario == "framing":
+                records += self._framing()
+            elif self.scenario == "collusion":
+                # Neither liar lies about the other, so their records agree.
+                records += self._stealth(self.target, partner=self.other)
+                records += self._stealth(self.other, partner=self.target)
         return drop_some(records, self.loss, self.loss_rng)
 
     def _message(self, src: str, dst: str, type_: str):
         return self.traffic.message(self.tick, src, dst, type_, self.attack_rng)
 
-    def _stealth(self) -> list[Record]:
-        peers = neighbours(self.target)
+    def _stealth(self, liar: str, partner: str | None = None) -> list[Record]:
+        peers = [p for p in neighbours(liar) if p != partner]
         chosen = self.attack_rng.sample(peers, min(3, len(peers)))
         records = []
         for peer in chosen:
-            # Real command, hidden from the target's own log: only the peer records it.
-            records.append(received_record(self._message(self.target, peer, "command")))
-            # Invented order: only the target records it.
-            records.append(received_record(self._message(peer, self.target, "command")))
+            # Real command, hidden from the liar's own log: only the peer records it.
+            records.append(received_record(self._message(liar, peer, "command")))
+            # Invented order: only the liar records it.
+            records.append(received_record(self._message(peer, liar, "command")))
         return records
+
+    def _framing(self) -> list[Record]:
+        # The target invents orders "from" one healthy neighbour.
+        return [received_record(self._message(self.other, self.target, "command"))]
 
     def _loud(self) -> list[Record]:
         records = []
