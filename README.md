@@ -29,7 +29,7 @@ flowchart LR
 
 1. **Watch:** the simulator sends messages, and both ends record them. About 1% of records are lost, as in real logs.
 2. **Cross-examine:** clashes are GHOST (claimed but never sent), HIDDEN (sent but not admitted) or ALTERED (details differ).
-3. **Second opinion:** an Isolation Forest, trained only on clean traffic, spots unusual behaviour.
+3. **Second opinion:** an Isolation Forest, trained only on clean traffic, spots unusual behaviour. For each node, over 10 ticks, it looks at messages sent, different neighbours contacted, share of commands, average message size and failed logins.
 4. **Explain:** every verdict shows the records that clash.
 5. **Plan:** responses are ranked by threat stopped and critical services kept.
 6. **Act:** nothing happens until the operator approves.
@@ -39,9 +39,17 @@ The detector sees only records. It is never told which node was attacked.
 ### Verdict rule
 
 - It looks at the last 30 ticks and waits 3 ticks before judging a message.
-- A neighbour is a witness when the pair has at least 3 clashes, making up at least 10% of their messages.
+- A neighbour is a witness when the pair has at least 3 clashes, making up at least 10% of their messages. The share is the clashing messages divided by all messages between those two nodes, in both directions, over the judged window.
 - `risk = 100 × (0.75 × min(1, witnesses / 3) + 0.25 × anomaly)`
 - **Red:** 2 or more witnesses and risk of 55 or more. **Amber:** 1 witness. **Yellow:** no witnesses but unusual behaviour for 5 seconds in a row. **Grey:** healthy.
+
+## Screenshots
+
+![Stealth attack on N5](docs/stealth.png)
+
+![Framing attempt](docs/framing.png)
+
+![Risky cut on N6](docs/risky.png)
 
 ## Run it
 
@@ -87,6 +95,8 @@ Open <http://localhost:5173/>, go to console, click the **REPLAY** button to swi
 
 60 runs per scenario with random targets (including N8), on seeds not used for tuning. Reproduce with `python eval/run.py`.
 
+Each run lasts 45 ticks and attacks start at tick 10. Attackers caught are counted at tick 45. Tuning used seeds below 1000 and these results use seeds from 1000. The model alone flags a node when its behaviour is more unusual than 98% of clean training windows, with no witness check and no waiting period.
+
 | Scenario | Method | Attackers caught | Runs with an honest node flagged at any time |
 | --- | --- | --- | --- |
 | Clean | Sentinel | n/a | 0 of 60 |
@@ -109,6 +119,7 @@ The model alone catches more attackers, but it also accuses honest nodes far mor
 - A node with one neighbour (N8) cannot be convicted by witnesses. All 11 missed stealth attacks were on N8.
 - Liars who share most of their neighbours can be missed, or an innocent node can be accused.
 - In loud attacks, honest nodes often turn yellow for a moment.
+- It assumes witnesses are independent. Neighbours that lie together can mislead it.
 - It assumes each node's records reach Sentinel separately, so one node cannot edit another's.
 - The traffic is simulated. A real network would need signed records and handling for clock differences.
 
