@@ -2,7 +2,7 @@ import {useEffect} from 'react'
 import Hero from './Hero'
 import Scroll3D from './Scroll3D'
 import Drill from './Drill'
-const RESULTS=null // after B's eval/results.md: {runs:200,caught:'..%',false:'..%',model:'..%'}
+const RESULTS={runs:300,caught:'82% of stealth attacks',false:'0 of 60 stealth runs (18 of 60 with colluding nodes)',model:'caught 100% but accused honest nodes in 60 of 60'}
 const STEPS=[['One node is lying','N5 is hijacked. It also owns its own log, so it keeps reporting OK.'],
 ['Split every message','The sender keeps one record and the receiver keeps another. N5 can only rewrite its own half.'],
 ['Ask the witnesses','One clash is a dispute. N6, N3 and N2 all contradict N5, so it is compromised.'],
