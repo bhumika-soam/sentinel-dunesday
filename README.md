@@ -2,6 +2,8 @@
 
 **Live demo:** https://sentinel-dunesday.onrender.com/ (click REPLAY to switch to the live engine)
 
+**Demo video (2 minutes):** https://drive.google.com/file/d/1M496aVaQYHXVCYogl4ChG2UT30aR85vS/view?usp=sharing
+
 **When one machine in a network is lying about itself, Sentinel finds it by asking the machines it talked to, then recommends the safest way to cut it off.**
 
 Team Pistashew · Dunesday, Track 1: Project Doomsday
@@ -90,14 +92,16 @@ Open <http://localhost:5173/>, go to console, click the **REPLAY** button to swi
 | stealth (try N5) | The target hides real commands and logs fake ones | Target turns red |
 | loud | The target floods the network, with honest logs | Target turns yellow |
 | framing (N5) | N5 forges records about N2 | Amber link, nobody isolated |
-| collusion (N5) | N5 and N2 lie together | Both found |
+| collusion (N5) | N5 and N2 lie together | Usually both found |
 | risky (N6) | A hijack where isolating would cut off N8 | Block commands ranks first |
 
 ## Results
 
-60 runs per scenario with random targets (including N8), on seeds not used for tuning. Reproduce with `python eval/run.py`.
+60 runs per scenario with random targets (including N8), on seeds 1000–1059. Reproduce with `python eval/run.py`.
 
-Each run lasts 45 ticks and attacks start at tick 10. Attackers caught are counted at tick 45. Tuning used seeds below 1000 and these results use seeds from 1000. The model alone flags a node when its behaviour is more unusual than 98% of clean training windows, with no witness check and no waiting period.
+Each run lasts 45 ticks and attacks start at tick 10. Attackers caught are counted at tick 45. Initial tuning used seeds below 1000. The model alone flags a node when its behaviour is more unusual than 98% of clean training windows, with no witness check and no waiting period.
+
+The 5-tick wait for yellow was chosen after seeing results on seeds 1000–1059, so the loud result below is not from unseen data. A check of loud runs on fresh seeds 2000–2059 gave 28 of 60.
 
 | Scenario | Method | Attackers caught | Runs with an honest node flagged at any time |
 | --- | --- | --- | --- |
@@ -114,13 +118,14 @@ Each run lasts 45 ticks and attacks start at tick 10. Attackers caught are count
 
 "Flagged" means red for Sentinel (red or yellow in loud runs), and unusual for the model alone. The full table is in [eval/results.md](eval/results.md).
 
-The model alone catches more attackers, but it also accuses honest nodes far more often.
+Where the model alone catches more attackers, it also accuses honest nodes far more often.
 
 ## Limits
 
 - A node with one neighbour (N8) cannot be convicted by witnesses. All 11 missed stealth attacks were on N8.
 - Liars who share most of their neighbours can be missed, or an innocent node can be accused.
-- In loud attacks, honest nodes often turn yellow for a moment.
+- In loud attacks, an honest node still turns yellow at some point in many runs (33 of 60).
+- The wait before yellow reduces false flags but also delays flagging a loud attacker.
 - It assumes witnesses are independent. Neighbours that lie together can mislead it.
 - It assumes each node's records reach Sentinel separately, so one node cannot edit another's.
 - The traffic is simulated. A real network would need signed records and handling for clock differences.
