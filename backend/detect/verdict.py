@@ -8,6 +8,7 @@ from .model import AnomalyModel, features
 RED_RISK = 55
 YELLOW_P = 0.98
 EVIDENCE_PER_PEER = 2
+YELLOW_TICKS = 5  # unusual for this many ticks in a row before turning yellow
 
 
 def risk_score(witnesses: int, p: float) -> tuple[float, float]:
@@ -21,6 +22,7 @@ class Detector:
         self.model = model
         self.records: list[Record] = []
         self.tick = 0
+        self.streak = {n: 0 for n in NODES}
         self.contained: dict[str, dict] = {}   # node -> verdict frozen at approval
         self.cut: set[frozenset] = set()
         self.last: dict = {}                   # latest scores, per node
@@ -56,6 +58,8 @@ class Detector:
             confirmed[worst] = scores[worst]
         scores.update(confirmed)
         scores.update(self.contained)
+        for n in NODES:
+            self.streak[n] = self.streak[n] + 1 if scores[n]["p"] > YELLOW_P else 0
         return self._snapshot(scores, confirmed, pairs)
 
     def _score(self, pairs, confirmed) -> dict:
@@ -77,7 +81,7 @@ class Detector:
             return "compromised"
         if len(s["witnesses"]) == 1:
             return "disputed"
-        if not s["witnesses"] and s["p"] > YELLOW_P:
+        if not s["witnesses"] and self.streak[node] >= YELLOW_TICKS:
             return "unusual"
         return "healthy"
 

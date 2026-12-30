@@ -8,7 +8,7 @@
 | clean | Model alone | n/a | 13 | 59/60 | n/a |
 | stealth | Sentinel | 49/60 (82%) | 0 | 0/60 | 5 |
 | stealth | Model alone | 60/60 (100%) | 76 | 60/60 | 4.0 |
-| loud | Sentinel | 60/60 (100%) | 8 | 59/60 | 1.0 |
+| loud | Sentinel | 60/60 (100%) | 1 | 33/60 | 5.0 |
 | loud | Model alone | 60/60 (100%) | 8 | 59/60 | 1.0 |
 | framing | Sentinel | n/a | 1 | 2/60 | n/a |
 | framing | Model alone | n/a | 40 | 60/60 | n/a |

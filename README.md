@@ -41,7 +41,7 @@ The detector sees only records. It is never told which node was attacked.
 - It looks at the last 30 ticks and waits 3 ticks before judging a message.
 - A neighbour is a witness when the pair has at least 3 clashes, making up at least 10% of their messages.
 - `risk = 100 × (0.75 × min(1, witnesses / 3) + 0.25 × anomaly)`
-- **Red:** 2 or more witnesses and risk of 55 or more. **Amber:** 1 witness. **Yellow:** no witnesses but unusual behaviour. **Grey:** healthy.
+- **Red:** 2 or more witnesses and risk of 55 or more. **Amber:** 1 witness. **Yellow:** no witnesses but unusual behaviour for 5 seconds in a row. **Grey:** healthy.
 
 ## Run it
 
@@ -93,7 +93,7 @@ Open <http://localhost:5173/>, go to console, click the **REPLAY** button to swi
 | Clean | Model alone | n/a | 59 of 60 |
 | Stealth | Sentinel | 82% | 0 of 60 |
 | Stealth | Model alone | 100% | 60 of 60 |
-| Loud | Sentinel | 100% | 59 of 60 |
+| Loud | Sentinel | 100% | 33 of 60 |
 | Loud | Model alone | 100% | 59 of 60 |
 | Framing | Sentinel | n/a | 2 of 60 |
 | Framing | Model alone | n/a | 60 of 60 |
