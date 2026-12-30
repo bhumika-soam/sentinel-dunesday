@@ -70,7 +70,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173/#console>, click the **REPLAY** button to switch to the live engine, pick a scenario and target, and click **Run**.
+Open <http://localhost:5173/>, go to console, click the **REPLAY** button to switch to the live engine, pick a scenario and target, and click **Run**.
 
 ## Scenarios
 
