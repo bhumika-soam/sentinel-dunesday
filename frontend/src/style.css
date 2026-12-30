@@ -34,7 +34,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.025em;line-height:1.08
 @media(prefers-reduced-motion:reduce){.truth,.dial{transition:none}}
 
 .truth .logs{opacity:.22}
-.truth .big{font-size:clamp(3.25rem,8vw,7rem);line-height:.92;text-shadow:0 4px 24px #3b0505}
+.truth .big{text-shadow:0 4px 24px #3b0505}
 
 .doors{display:grid;gap:1rem}@media(min-width:640px){.doors{grid-template-columns:repeat(3,1fr)}}
 .door{position:relative;height:17rem;overflow:hidden;border:6px solid #343c4a;background:radial-gradient(circle,#ef4444,#450a0a 75%)}
