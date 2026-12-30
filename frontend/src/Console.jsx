@@ -9,7 +9,7 @@ export default function Console(){
  const [live,setLive]=useState(false),[i,setI]=useState(0),[snap,setSnap]=useState(samples[0]),[plan,setPlan]=useState({recommendations:[],services:[]})
  const [sc,setSc]=useState('stealth'),[target,setTarget]=useState('N5'),[confirm,setConfirm]=useState(null),[msg,setMsg]=useState(''),[log,setLog]=useState([]),[ran,setRan]=useState(false)
  useEffect(()=>{if(!live){setSnap(samples[i]);return}
-  const ws=new WebSocket('ws://localhost:8000/ws');ws.onmessage=e=>setSnap(JSON.parse(e.data));ws.onopen=()=>setMsg('Connected');ws.onclose=ws.onerror=()=>setMsg('Engine not connected on :8000');return()=>ws.close()},[live,i])
+  const ws=new WebSocket('ws://localhost:8000/ws');ws.onmessage=e=>setSnap(JSON.parse(e.data));ws.onopen=()=>setMsg('Connected');ws.onclose=ws.onerror=()=>setMsg('Engine not connected on :8000');return()=>{ws.onclose=ws.onerror=null;ws.close()}},[live,i])
  const suspects=snap.nodes.filter(n=>n.status==='compromised').sort((a,b)=>b.risk-a.risk)
  const pick=s=>snap.links.filter(l=>l.state===s).map(l=>[l.a,l.b])
  const body=JSON.stringify({topology:topo,suspects:suspects.map(n=>n.id),disputed_links:pick('disputed'),cut_links:pick('cut')})
@@ -23,7 +23,7 @@ export default function Console(){
   <header className="flex flex-wrap gap-2 items-center mb-3"><a href="#" className="btn">← Sentinel</a>
    <button className="btn" aria-pressed={live} onClick={()=>{setLive(!live);setMsg('')}}>{live?'LIVE ENGINE':'REPLAY: sample data, not live detection'}</button>
    {!live&&['clean','disputed','compromised','contained'].map((x,k)=><button key={x} className="btn" aria-pressed={i===k} onClick={()=>setI(k)}>{x}</button>)}
-   {live&&<><select className="btn" value={sc} onChange={e=>setSc(e.target.value)}>{SCEN.map(x=><option key={x}>{x}</option>)}</select>
+   {live&&<><select className="btn" value={sc} onChange={e=>{setSc(e.target.value);if(e.target.value==='risky')setTarget('N6')}}>{SCEN.map(x=><option key={x}>{x}</option>)}</select>
     <select className="btn" value={target} onChange={e=>setTarget(e.target.value)}>{topo.nodes.map(x=><option key={x}>{x}</option>)}</select>
     <button className="btn" onClick={()=>{setRan(true);call('/run',{scenario:sc,target,seed:Date.now()%10000})}}>Run</button><button className="btn" onClick={()=>{setRan(false);call('/reset')}}>Reset</button></>}
    <span role="status" className="text-signal">{msg}</span>{live&&!msg.startsWith('Engine')&&<span className={suspects.length?'text-bad':'text-dim'}>{!ran?'IDLE: pick a scenario and click Run':suspects.length?'ACTION NEEDED: approve a response for '+suspects.map(n=>n.id).join(', '):snap.nodes.some(n=>n.status==='contained')?'CONTAINED: nothing more to approve':snap.tick<40?'RUNNING '+snap.tick+'s, please wait':'DONE: no action needed'}</span>}</header>
