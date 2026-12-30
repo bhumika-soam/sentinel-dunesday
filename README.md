@@ -53,7 +53,7 @@ The detector sees only records. It is never told which node was attacked.
 
 ![Risky cut on N6](docs/risky.png)
 
-## Run it
+## Run it locally
 
 You need Python 3.11+ and Node 20+. Run these from the project folder.
 
