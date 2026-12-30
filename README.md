@@ -1,5 +1,7 @@
 # Sentinel
 
+**Live demo:** https://sentinel-dunesday.onrender.com/#console (click REPLAY to switch to the live engine)
+
 **When one machine in a network is lying about itself, Sentinel finds it by asking the machines it talked to, then recommends the safest way to cut it off.**
 
 Team Pistashew · Dunesday, Track 1: Project Doomsday
