@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'; import topo from "../../contracts/topology.json";
 import samples from "../../contracts/samples.json";
-const ENGINE='http://localhost:8000',PLANNER='http://localhost:8001'
+const ENGINE=import.meta.env.DEV?'http://localhost:8000':location.origin,PLANNER=import.meta.env.DEV?'http://localhost:8001':location.origin
 const POS={N1:[200,60],N2:[400,60],N3:[500,200],N4:[400,340],N5:[300,200],N6:[200,340],N7:[100,200],N8:[60,370]}
 const COLOR={healthy:'#8A93A3',unusual:'#EAB308',disputed:'#D97706',compromised:'#DC2626',contained:'#ECEFF4',ok:'#3a4252',cut:'#242A34'}
 const SCEN=['clean','stealth','loud','framing','collusion','risky']
@@ -9,7 +9,7 @@ export default function Console(){
  const [live,setLive]=useState(false),[i,setI]=useState(0),[snap,setSnap]=useState(samples[0]),[plan,setPlan]=useState({recommendations:[],services:[]})
  const [sc,setSc]=useState('stealth'),[target,setTarget]=useState('N5'),[confirm,setConfirm]=useState(null),[msg,setMsg]=useState(''),[log,setLog]=useState([]),[ran,setRan]=useState(false)
  useEffect(()=>{if(!live){setSnap(samples[i]);return}
-  const ws=new WebSocket('ws://localhost:8000/ws');ws.onmessage=e=>setSnap(JSON.parse(e.data));ws.onopen=()=>setMsg('Connected');ws.onclose=ws.onerror=()=>setMsg('Engine not connected on :8000');return()=>{ws.onclose=ws.onerror=null;ws.close()}},[live,i])
+  const ws=new WebSocket(ENGINE.replace(/^http/,'ws')+'/ws');ws.onmessage=e=>setSnap(JSON.parse(e.data));ws.onopen=()=>setMsg('Connected');ws.onclose=ws.onerror=()=>setMsg('Engine not connected on :8000');return()=>{ws.onclose=ws.onerror=null;ws.close()}},[live,i])
  const suspects=snap.nodes.filter(n=>n.status==='compromised').sort((a,b)=>b.risk-a.risk)
  const pick=s=>snap.links.filter(l=>l.state===s).map(l=>[l.a,l.b])
  const body=JSON.stringify({topology:topo,suspects:suspects.map(n=>n.id),disputed_links:pick('disputed'),cut_links:pick('cut')})
